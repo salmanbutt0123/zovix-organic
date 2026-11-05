@@ -15,18 +15,31 @@ function normalizePhone(raw: string): string {
   return digits;
 }
 
-export default function OrderForm() {
+export default function OrderForm({
+  size,
+  onSizeChange,
+}: {
+  size: BottleSize;
+  onSizeChange: (s: BottleSize) => void;
+}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
   const [note, setNote] = useState("");
   const [qty, setQty] = useState(1);
-  const [size, setSize] = useState<BottleSize>("100ml");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const [captchaKey, setCaptchaKey] = useState(0);
+  // Snapshot of the order at the moment it was submitted — the thank-you card
+  // reads from this, so toggling the size pills afterwards can never rewrite it.
+  const [placedOrder, setPlacedOrder] = useState<{
+    firstName: string;
+    qty: number;
+    size: BottleSize;
+    total: number;
+  } | null>(null);
 
   const price = BUNDLE_PRICING[size][qty];
 
@@ -53,6 +66,14 @@ export default function OrderForm() {
       fail("Please complete the captcha check below, then confirm your order.");
       return;
     }
+    // Freeze what is being ordered right now — the pills stay interactive while
+    // the order saves, so capture this before the async work starts.
+    setPlacedOrder({
+      firstName: name.trim().split(" ")[0],
+      qty,
+      size,
+      total: BUNDLE_PRICING[size][qty] + DELIVERY_FEE,
+    });
     setStatus("sending");
     setErrorMsg("");
     if (isTurnstileEnabled()) {
@@ -107,14 +128,14 @@ export default function OrderForm() {
         </p>
 
         <div className="mt-5">
-          <SizePills size={size} onChange={setSize} />
+          <SizePills size={size} onChange={onSizeChange} disabled={status === "done"} />
         </div>
 
-        {status === "done" ? (
+        {status === "done" && placedOrder ? (
           <div className="mt-8 rounded-2xl bg-[#4a5d3a] p-8 text-center text-white">
-            <p className="font-serif text-2xl font-semibold">Thank you, {name.split(" ")[0]}!</p>
+            <p className="font-serif text-2xl font-semibold">Thank you, {placedOrder.firstName}!</p>
             <p className="mt-3">
-              Your order ({bundleLabel(qty, size)} — Rs {(price + DELIVERY_FEE).toLocaleString("en-PK")}{" "}
+              Your order ({bundleLabel(placedOrder.qty, placedOrder.size)} — Rs {placedOrder.total.toLocaleString("en-PK")}{" "}
               including delivery) has been saved. We&apos;ll contact you shortly to confirm.
             </p>
             <p className="mt-2 text-sm text-white/70">Cash on Delivery · Rs 250 delivery</p>

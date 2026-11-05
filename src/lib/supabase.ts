@@ -29,8 +29,8 @@ export const BUNDLE_PRICING: Record<BottleSize, Record<number, number>> = {
 export const DELIVERY_FEE = 250;
 
 export function bundleLabel(qty: number, size: BottleSize = "100ml"): string {
-  const suffix = size === "150ml" ? " · 150 ml" : "";
-  if (qty === 1) return "1 Bottle" + suffix;
-  if (qty === 2) return "2 Bottles" + suffix;
-  return "Family Pack · 3 Bottles" + suffix;
+  const sizeLabel = size === "150ml" ? "150 ml" : "100 ml";
+  if (qty === 1) return `1 Bottle · ${sizeLabel}`;
+  if (qty === 2) return `2 Bottles · ${sizeLabel}`;
+  return `Family Pack · 3 Bottles · ${sizeLabel}`;
 }

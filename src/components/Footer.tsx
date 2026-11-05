@@ -4,6 +4,7 @@ type Panel = "privacy" | "terms" | "contact" | null;
 
 const WHATSAPP_DISPLAY = "0305 9014270";
 const WHATSAPP_LINK = "https://wa.me/923059014270";
+const EMAIL = "zovixsupport@gmail.com";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -116,7 +117,14 @@ export default function Footer() {
                   or bank details.
                 </Section>
                 <Section title="Questions?">
-                  Message us on WhatsApp: {WHATSAPP_DISPLAY}. Email coming soon.
+                  Message us on WhatsApp: {WHATSAPP_DISPLAY}. Email:{" "}
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="underline decoration-[#b98a2f] underline-offset-4"
+                  >
+                    {EMAIL}
+                  </a>
+                  .
                 </Section>
               </div>
             )}
@@ -140,7 +148,14 @@ export default function Footer() {
                   photo on WhatsApp ({WHATSAPP_DISPLAY}) and replacement is free.
                 </Section>
                 <Section title="Contact">
-                  WhatsApp: {WHATSAPP_DISPLAY} · Mardan, Pakistan. Email coming soon.
+                  WhatsApp: {WHATSAPP_DISPLAY} · Mardan, Pakistan. Email:{" "}
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="underline decoration-[#b98a2f] underline-offset-4"
+                  >
+                    {EMAIL}
+                  </a>
+                  .
                 </Section>
               </div>
             )}
@@ -159,7 +174,15 @@ export default function Footer() {
                   {WHATSAPP_DISPLAY}
                 </a>
                 <p className="mt-3 text-[15px] text-[#5c4f3d]">📍 Mardan, Pakistan</p>
-                <p className="mt-3 text-[15px] text-[#5c4f3d]">Email coming soon.</p>
+                <p className="mt-3 text-[15px] text-[#5c4f3d]">
+                  Email:{" "}
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="font-semibold text-[#2b2118] underline decoration-[#b98a2f] underline-offset-4"
+                  >
+                    {EMAIL}
+                  </a>
+                </p>
               </div>
             )}
           </div>

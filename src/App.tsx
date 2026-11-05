@@ -14,9 +14,14 @@ import Navbar from "./components/Navbar";
 import OrderForm from "./components/OrderForm";
 import Reveal from "./components/Reveal";
 import WhatsAppFloat from "./components/WhatsAppFloat";
+import type { BottleSize } from "./lib/supabase";
 
 export default function App() {
   const [route, setRoute] = useState(window.location.hash);
+  // One shared bottle-size selection for the Bundles section and the order
+  // form, so "Order Now" from a 150 ml bundle lands on the form with 150 ml
+  // already selected.
+  const [size, setSize] = useState<BottleSize>("100ml");
 
   useEffect(() => {
     const onHash = () => setRoute(window.location.hash);
@@ -40,8 +45,8 @@ export default function App() {
       <main>
         <Reveal><Hero /></Reveal>
         <Reveal><Benefits /></Reveal>
-        <Reveal><Bundles /></Reveal>
-        <Reveal><OrderForm /></Reveal>
+        <Reveal><Bundles size={size} onSizeChange={setSize} /></Reveal>
+        <Reveal><OrderForm size={size} onSizeChange={setSize} /></Reveal>
         <Reveal><Faq /></Reveal>
         <Reveal><Ingredients /></Reveal>
         <Reveal><HowToUse /></Reveal>

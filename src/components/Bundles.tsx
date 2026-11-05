@@ -1,4 +1,3 @@
-import { useState } from "react";
 import bundleImg from "../assets/zovix-bundle.webp";
 import { BUNDLE_PRICING, type BottleSize } from "../lib/supabase";
 import SizePills from "./SizePills";
@@ -26,8 +25,13 @@ const BUNDLES = [
   },
 ];
 
-export default function Bundles() {
-  const [size, setSize] = useState<BottleSize>("100ml");
+export default function Bundles({
+  size,
+  onSizeChange,
+}: {
+  size: BottleSize;
+  onSizeChange: (s: BottleSize) => void;
+}) {
   return (
     <section id="bundles" className="bg-white py-14">
       <div className="mx-auto max-w-6xl px-4">
@@ -41,7 +45,7 @@ export default function Bundles() {
               Rs 250 delivery charges and Cash on Delivery on every pack.
             </p>
             <div className="mt-6">
-              <SizePills size={size} onChange={setSize} />
+              <SizePills size={size} onChange={onSizeChange} />
             </div>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {BUNDLES.map((b) => (
