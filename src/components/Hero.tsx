@@ -59,7 +59,7 @@ export default function Hero() {
           className="hero-rise absolute right-4 top-4 z-10 rounded-2xl border border-white/35 bg-white/15 px-4 py-2.5 text-xs font-bold text-white shadow-lg backdrop-blur-md"
           style={{ animationDelay: "100ms" }}
         >
-          100% Cold-Pressed · 100 ml
+          100% Cold-Pressed · 120 ml
           <span className="mt-0.5 block text-[10px] font-medium opacity-85">
             18+ natural oils
           </span>

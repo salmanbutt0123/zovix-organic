@@ -65,7 +65,7 @@ export default function Bundles({
                     {b.tag}
                   </span>
                   <h3 className="font-serif mt-3 text-xl font-semibold">
-                    {b.title} · {size === "150ml" ? "150 ml" : "100 ml"}
+                    {b.title} · {size === "150ml" ? "150 ml" : "120 ml"}
                   </h3>
                   <p
                     key={`${size}-${b.qty}`}

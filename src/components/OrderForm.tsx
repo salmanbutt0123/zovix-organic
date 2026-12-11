@@ -120,7 +120,7 @@ export default function OrderForm({
           Enter your details once. We&apos;ll save your order and contact you to confirm.
         </p>
         <p className="mt-2 text-sm text-[#5c4f3d]">
-          {size === "150ml" ? "150 ml" : "100 ml"} · Rs{" "}
+          {size === "150ml" ? "150 ml" : "120 ml"} · Rs{" "}
           {BUNDLE_PRICING[size][1].toLocaleString("en-PK")} (1 bottle) · see bundles below
         </p>
         <p className="mt-1 text-sm font-medium text-[#4a5d3a]">

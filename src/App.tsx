@@ -21,7 +21,7 @@ export default function App() {
   // One shared bottle-size selection for the Bundles section and the order
   // form, so "Order Now" from a 150 ml bundle lands on the form with 150 ml
   // already selected.
-  const [size, setSize] = useState<BottleSize>("100ml");
+  const [size, setSize] = useState<BottleSize>("120ml");
 
   useEffect(() => {
     const onHash = () => setRoute(window.location.hash);

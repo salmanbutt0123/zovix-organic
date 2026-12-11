@@ -118,6 +118,8 @@ export default function Admin() {
                     <span className="rounded-full bg-[#b98a2f]/15 px-2.5 py-1 text-xs font-bold text-[#8f6a1f]">
                       150 ml
                     </span>
+                  ) : o.bottle_size === "120ml" ? (
+                    "120 ml"
                   ) : (
                     "100 ml"
                   )}

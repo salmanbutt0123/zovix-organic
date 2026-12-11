@@ -14,22 +14,22 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 export const WHATSAPP_NUMBER = "03059014270";
 export const WHATSAPP_DISPLAY = "0305 9014270";
 
-export type BottleSize = "100ml" | "150ml";
+export type BottleSize = "120ml" | "150ml";
 
 export const BOTTLE_SIZES: { value: BottleSize; label: string; sub: string }[] = [
-  { value: "100ml", label: "100 ml", sub: "Classic bottle" },
+  { value: "120ml", label: "120 ml", sub: "Classic bottle" },
   { value: "150ml", label: "150 ml", sub: "Bigger bottle" },
 ];
 
 export const BUNDLE_PRICING: Record<BottleSize, Record<number, number>> = {
-  "100ml": { 1: 1499, 2: 2999, 3: 4499 },
+  "120ml": { 1: 1499, 2: 2999, 3: 4499 },
   "150ml": { 1: 1999, 2: 3999, 3: 5999 },
 };
 
 export const DELIVERY_FEE = 250;
 
-export function bundleLabel(qty: number, size: BottleSize = "100ml"): string {
-  const sizeLabel = size === "150ml" ? "150 ml" : "100 ml";
+export function bundleLabel(qty: number, size: BottleSize = "120ml"): string {
+  const sizeLabel = size === "150ml" ? "150 ml" : "120 ml";
   if (qty === 1) return `1 Bottle · ${sizeLabel}`;
   if (qty === 2) return `2 Bottles · ${sizeLabel}`;
   return `Family Pack · 3 Bottles · ${sizeLabel}`;
