@@ -5,10 +5,12 @@ import slideFlatlay from "../assets/zovix-gallery-flatlay.jpg";
 const SLIDES = [
   {
     src: slideHero,
+    desktop: "/zovix-hero-desktop.jpg",
     alt: "ZOVIX bottle and triangular box with botanical ingredients in golden light",
   },
   {
     src: slideFlatlay,
+    desktop: "/zovix-flatlay-desktop.jpg",
     alt: "Ingredients flat-lay — ZOVIX box with botanical ingredients and amber bottle",
   },
 ];
@@ -45,11 +47,14 @@ export default function Hero() {
         >
           {SLIDES.map((s) => (
             <div key={s.src} className="min-w-full shrink-0">
-              <img
-                src={s.src}
-                alt={s.alt}
-                className="h-[74vh] min-h-[540px] w-full object-cover md:h-[84vh] md:min-h-[560px]"
-              />
+              <picture className="block">
+                <source media="(min-width: 768px)" srcSet={s.desktop} />
+                <img
+                  src={s.src}
+                  alt={s.alt}
+                  className="h-[74vh] min-h-[540px] w-full object-cover md:h-[84vh] md:min-h-[560px]"
+                />
+              </picture>
             </div>
           ))}
         </div>
